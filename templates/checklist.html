@@ -1,0 +1,386 @@
+{% extends "layout.html" %}
+
+{% block title %}Weekly Task Checklist - OTP Pro Inventory{% endblock %}
+
+{% block header_title %}<i class="fas fa-clipboard-check btn-icon"></i> Weekly Task Checklist{% endblock %}
+
+{% block extra_css %}
+<style>
+    .checklist-container {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+    
+    .checklist-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: var(--space-lg);
+        flex-wrap: wrap;
+        gap: var(--space-md);
+    }
+    
+    .checklist-controls {
+        display: flex;
+        gap: var(--space-sm);
+        align-items: center;
+    }
+    
+    .checklist-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: var(--space-xl);
+        background: white;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+    }
+    
+    .checklist-table th,
+    .checklist-table td {
+        padding: var(--space-md);
+        text-align: center;
+        border: 1px solid #eee;
+    }
+    
+    .checklist-table th {
+        background-color: var(--primary);
+        color: white;
+        font-weight: 600;
+    }
+    
+    .checklist-table th.nsn-header {
+        background-color: var(--secondary);
+        text-align: left;
+    }
+    
+    .checklist-table tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    
+    .checklist-table tr:hover {
+        background-color: #f1f1f1;
+    }
+    
+    .check-cell {
+        position: relative;
+    }
+    
+    .check-cell input[type="checkbox"] {
+        transform: scale(1.5);
+        cursor: pointer;
+    }
+    
+    .checked-by {
+        font-size: 0.75rem;
+        color: #666;
+        margin-top: var(--space-xs);
+        display: block;
+        max-width: 120px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    
+    /* Print styles */
+    @media print {
+        .checklist-controls, .header-actions {
+            display: none !important;
+        }
+        
+        .checklist-table {
+            box-shadow: none;
+            border: 1px solid #000;
+        }
+        
+        .checklist-table th {
+            background-color: #f0f0f0 !important;
+            color: #000 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        
+        .checked-by {
+            color: #000;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="checklist-container">
+        <div class="checklist-header">
+            <h2>NSN Weekly Completion Status</h2>
+            <div class="checklist-controls">
+                <div class="form-group">
+                    <label for="userFilter" class="form-label">Filter by User:</label>
+                    <select id="userFilter" class="form-control">
+                        <option value="all">All Users</option>
+                        <!-- Will be populated dynamically -->
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="window.print()">
+                    <i class="fas fa-print btn-icon"></i> Print
+                </button>
+                <button class="btn btn-danger" id="resetBtn" style="display: none;">
+                    <i class="fas fa-redo btn-icon"></i> Reset Checklist
+                </button>
+            </div>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="checklist-table">
+                <thead>
+                    <tr>
+                        <th class="nsn-header">NSN</th>
+                        <th>Week 1</th>
+                        <th>Week 2</th>
+                        <th>Week 3</th>
+                    </tr>
+                </thead>
+                <tbody id="checklistBody">
+                    <!-- Will be populated dynamically -->
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="text-muted text-center">
+            <p><i class="fas fa-info-circle"></i> Checkboxes are automatically saved when clicked</p>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script>
+        // Define the NSNs (National Store Numbers)
+        const nsns = [
+            "NSN-00249", "NSN-02743", "NSN-03568", "NSN-04289", "NSN-04952",
+            "NSN-05582", "NSN-07873", "NSN-10172", "NSN-11887", "NSN-13630",
+            "NSN-13903", "NSN-15034", "NSN-16113", "NSN-19731", "NSN-22567",
+            "NSN-23720", "NSN-23746", "NSN-23754", "NSN-26301", "NSN-31936",
+            "NSN-32394", "NSN-32649", "NSN-33785", "NSN-36682", "NSN-38663",
+            "NSN-39558", "NSN-39880", "NSN-43339"
+        ];
+        
+        // Current user (from session)
+        let currentUser = "{{ session.username }}";
+        
+        // Initialize checklist data structure
+        let checklistData = {};
+        
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user has reset privileges from server
+            checkResetPrivileges();
+            
+            // Load checklist data from server
+            loadChecklistData();
+        });
+        
+        // Check if user has reset privileges
+        async function checkResetPrivileges() {
+            try {
+                const response = await fetch('/api/user-can-reset');
+                if (!response.ok) throw new Error('Failed to check reset privileges');
+                const data = await response.json();
+                
+                if (data.canReset) {
+                    document.getElementById('resetBtn').style.display = 'block';
+                    document.getElementById('resetBtn').addEventListener('click', resetChecklist);
+                }
+            } catch (error) {
+                console.error('Error checking reset privileges:', error);
+            }
+        }
+        
+        // Load checklist data from server
+        async function loadChecklistData() {
+            try {
+                const response = await fetch('/api/checklist');
+                if (!response.ok) throw new Error('Failed to load checklist data');
+                checklistData = await response.json();
+                renderChecklist();
+                populateUserFilter();
+            } catch (error) {
+                console.error('Error:', error);
+                // Initialize empty data structure if none exists
+                nsns.forEach(nsn => {
+                    if (!checklistData[nsn]) {
+                        checklistData[nsn] = {
+                            week1: { checked: false, by: "" },
+                            week2: { checked: false, by: "" },
+                            week3: { checked: false, by: "" }
+                        };
+                    }
+                });
+                renderChecklist();
+            }
+        }
+        
+        // Save checklist data to server
+        async function saveChecklistData() {
+            try {
+                const response = await fetch('/api/checklist', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(checklistData)
+                });
+                
+                if (!response.ok) throw new Error('Failed to save checklist data');
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Error saving checklist: ' + error.message, 'error');
+            }
+        }
+        
+        // Populate user filter dropdown
+        function populateUserFilter() {
+            const userFilter = document.getElementById('userFilter');
+            const users = new Set();
+            
+            // Collect all unique users from the checklist data
+            Object.values(checklistData).forEach(nsnData => {
+                ['week1', 'week2', 'week3'].forEach(week => {
+                    if (nsnData[week].by) {
+                        users.add(nsnData[week].by);
+                    }
+                });
+            });
+            
+            // Add user options to the filter
+            users.forEach(user => {
+                const option = document.createElement('option');
+                option.value = user;
+                option.textContent = user;
+                userFilter.appendChild(option);
+            });
+            
+            // Set up event listener for filter
+            userFilter.addEventListener('change', renderChecklist);
+        }
+        
+        // Render the checklist table
+        function renderChecklist() {
+            const checklistBody = document.getElementById('checklistBody');
+            const userFilter = document.getElementById('userFilter').value;
+            
+            checklistBody.innerHTML = '';
+            
+            nsns.forEach(nsn => {
+                const row = document.createElement('tr');
+                
+                // NSN cell
+                const nsnCell = document.createElement('td');
+                nsnCell.textContent = nsn;
+                nsnCell.style.textAlign = 'left';
+                nsnCell.style.fontWeight = '500';
+                row.appendChild(nsnCell);
+                
+                // Week cells
+                ['week1', 'week2', 'week3'].forEach(week => {
+                    const cell = document.createElement('td');
+                    cell.className = 'check-cell';
+                    
+                    const checkbox = document.createElement('input');
+                    checkbox.type = 'checkbox';
+                    checkbox.checked = checklistData[nsn][week].checked;
+                    checkbox.dataset.nsn = nsn;
+                    checkbox.dataset.week = week;
+                    
+                    // Apply user filter
+                    const checkedBy = checklistData[nsn][week].by;
+                    if (userFilter !== 'all' && checkedBy !== userFilter && !checkbox.checked) {
+                        checkbox.style.visibility = 'hidden';
+                    }
+                    
+                    checkbox.addEventListener('change', handleCheckboxChange);
+                    cell.appendChild(checkbox);
+                    
+                    // Show who checked it
+                    if (checkbox.checked && checkedBy) {
+                        const checkedBySpan = document.createElement('span');
+                        checkedBySpan.className = 'checked-by';
+                        checkedBySpan.textContent = `by ${checkedBy}`;
+                        cell.appendChild(checkedBySpan);
+                    }
+                    
+                    row.appendChild(cell);
+                });
+                
+                checklistBody.appendChild(row);
+            });
+        }
+        
+        // Handle checkbox changes
+        async function handleCheckboxChange(event) {
+            const checkbox = event.target;
+            const nsn = checkbox.dataset.nsn;
+            const week = checkbox.dataset.week;
+            
+            if (checkbox.checked) {
+                checklistData[nsn][week] = {
+                    checked: true,
+                    by: currentUser,
+                    timestamp: new Date().toISOString()
+                };
+            } else {
+                checklistData[nsn][week] = {
+                    checked: false,
+                    by: "",
+                    timestamp: ""
+                };
+            }
+            
+            await saveChecklistData();
+            renderChecklist(); // Re-render to update the "checked by" labels
+        }
+        
+        // Reset the entire checklist (admin only)
+        async function resetChecklist() {
+            if (!confirm('Are you sure you want to reset the entire checklist? This action cannot be undone.')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/checklist/reset', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+                
+                if (response.ok) {
+                    // Reload the checklist data
+                    await loadChecklistData();
+                    alert('Checklist has been reset successfully.');
+                } else {
+                    const error = await response.json();
+                    alert('Error: ' + error.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Error resetting checklist.');
+            }
+        }
+        
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '20px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.padding = '10px 20px';
+            alertDiv.style.borderRadius = '4px';
+            alertDiv.style.backgroundColor = type === 'error' ? '#f8d7da' : '#d4edda';
+            alertDiv.style.color = type === 'error' ? '#721c24' : '#155724';
+            alertDiv.style.zIndex = '1000';
+            
+            document.body.appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 3000);
+        }
+    </script>
+{% endblock %}

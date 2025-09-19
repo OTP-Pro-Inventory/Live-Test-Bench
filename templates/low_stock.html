@@ -1,0 +1,261 @@
+{% extends "layout.html" %}
+
+{% block title %}Low Stock Items - OTP Pro Inventory{% endblock %}
+
+{% block header_title %}<i class="fas fa-exclamation-triangle btn-icon"></i> Low Stock Items{% endblock %}
+
+{% block extra_css %}
+<style>
+    .toolbar {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        align-items: center;
+    }
+    .search-box {
+        flex-grow: 1;
+        position: relative;
+    }
+    .search-box i {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #666;
+    }
+    .search-box input {
+        width: 100%;
+        padding: 8px 8px 8px 30px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    #shelfFilter {
+        width: 180px;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+    }
+    .inventory-item.low-stock {
+        border-left: 4px solid #f8961e;
+    }
+    .item-quantity.warning {
+        color: #f8961e;
+        font-weight: bold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="toolbar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search low stock items..." oninput="filterLowStock()">
+        </div>
+        <select id="shelfFilter" class="form-control" onchange="filterLowStock()">
+            <option value="">All Shelves</option>
+            <option value="R">R (Randy's Office)</option>
+            <option value="A">A (Warehouse Storage)</option>
+            <option value="B">B (Warehouse Storage)</option>
+            <option value="C">C (Warehouse Storage)</option>
+            <option value="D">D (Warehouse Storage)</option>
+            <option value="E">E (Warehouse Storage)</option>
+            <option value="F">F (Warehouse Storage)</option>
+            <option value="G">G (Warehouse Storage)</option>
+            <option value="H">H (Warehouse Storage)</option>
+            <option value="I">I (Warehouse Storage)</option>
+            <option value="W">W (Warehouse Storage)</option>
+            <option value="X">X (Warehouse Storage)</option>
+            <option value="Y">Y (Warehouse Storage)</option>
+            <option value="Z">Z (Warehouse Storage)</option>
+        </select>
+    </div>
+
+    <div class="inventory-summary">
+        <span class="badge warning">
+            <i class="fas fa-exclamation-triangle"></i> <span id="low-count">0</span> items below threshold
+        </span>
+    </div>
+
+    <div id="low-stock-list" class="inventory-grid"></div>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script>
+        let allLowStockItems = [];
+
+        async function loadLowStockItems() {
+            try {
+                const response = await fetch('{{ url_for("get_low_stock") }}');
+                if (!response.ok) throw new Error('Failed to load low stock items');
+                allLowStockItems = await response.json();
+                displayLowStockItems(allLowStockItems);
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Error loading low stock items: ' + error.message, 'error');
+            }
+        }
+
+        function displayLowStockItems(items) {
+            const container = document.getElementById('low-stock-list');
+            container.innerHTML = '';
+            
+            document.getElementById('low-count').textContent = items.length;
+            
+            if (items.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-check-circle"></i>
+                        <p>No items below threshold! All stock levels are good.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'inventory-item low-stock';
+                itemElement.dataset.id = item.id;
+                itemElement.dataset.name = item.name;
+                itemElement.dataset.upc = item.upc || '';
+                itemElement.dataset.model = item.model || '';
+                itemElement.dataset.category = item.category || '';
+                
+                itemElement.innerHTML = `
+                    <div class="item-header">
+                        <h3>${item.name}</h3>
+                        <span class="item-quantity warning">
+                            ${item.quantity} / ${item.threshold || 5}
+                        </span>
+                    </div>
+                    <div class="item-details">
+                        <p><i class="fas fa-barcode"></i> ${item.upc || 'No UPC'}</p>
+                        <p><i class="fas fa-microchip"></i> ${item.model || 'No model'}</p>
+                        <p><i class="fas fa-tag"></i> ${item.category || 'Uncategorized'}</p>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-outline" onclick="location.href='{{ url_for("inventory") }}?focus=${item.id}'">
+                            <i class="fas fa-edit btn-icon"></i> Manage
+                        </button>
+                        <button class="btn btn-add-quantity" onclick="increaseQuantity(event, '${item.id}', '${item.name}')">
+                            <i class="fas fa-plus btn-icon"></i> Add Stock
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(itemElement);
+            });
+        }
+
+        function filterLowStock() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const shelfFilter = document.getElementById('shelfFilter').value.toUpperCase();
+            const items = document.querySelectorAll('#low-stock-list .inventory-item');
+            
+            items.forEach(item => {
+                const name = item.dataset.name.toLowerCase();
+                const upc = item.dataset.upc.toLowerCase();
+                const model = item.dataset.model.toLowerCase();
+                const category = item.dataset.category.toUpperCase();
+                
+                const shelfMatches = !shelfFilter || 
+                                  (category && category.length > 0 && category[0] === shelfFilter);
+                
+                const searchMatches = !searchTerm || 
+                                    name.includes(searchTerm) || 
+                                    upc.includes(searchTerm) || 
+                                    model.includes(searchTerm) ||
+                                    category.toLowerCase().includes(searchTerm);
+                
+                if (shelfMatches && searchMatches) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        async function increaseQuantity(event, itemId, itemName) {
+            const amount = prompt(`How many units of ${itemName} would you like to add?`, "1");
+            
+            if (amount === null) return;
+            
+            const quantity = parseInt(amount);
+            if (isNaN(quantity)) {
+                showAlert('Please enter a valid number', 'error');
+                return;
+            }
+            if (quantity <= 0) {
+                showAlert('Quantity must be greater than zero', 'error');
+                return;
+            }
+
+            try {
+                const addBtn = event.target;
+                addBtn.innerHTML = '<i class="fas fa-spinner fa-spin btn-icon"></i> Adding...';
+                addBtn.disabled = true;
+
+                const response = await fetch('/api/increase-quantity', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        itemId: itemId,
+                        amount: quantity
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.message || 'Failed to increase quantity');
+                }
+
+                showAlert(`Added ${quantity} units to ${itemName} (New total: ${result.newQuantity})`, 'success');
+                loadLowStockItems();
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Failed to increase quantity: ' + error.message, 'error');
+            } finally {
+                const buttons = document.querySelectorAll('.btn-add-quantity');
+                buttons.forEach(btn => {
+                    btn.innerHTML = '<i class="fas fa-plus btn-icon"></i> Add Stock';
+                    btn.disabled = false;
+                });
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert ${type}`;
+            alertDiv.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '20px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.padding = '15px 20px';
+            alertDiv.style.borderRadius = 'var(--radius-md)';
+            alertDiv.style.background = type === 'success' ? 'var(--success)' : 'var(--danger)';
+            alertDiv.style.color = 'white';
+            alertDiv.style.boxShadow = 'var(--shadow-md)';
+            alertDiv.style.zIndex = '1000';
+            alertDiv.style.display = 'flex';
+            alertDiv.style.alignItems = 'center';
+            alertDiv.style.gap = '10px';
+            alertDiv.style.animation = 'slideUp 0.3s ease forwards';
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 4000);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadLowStockItems);
+    </script>
+{% endblock %}

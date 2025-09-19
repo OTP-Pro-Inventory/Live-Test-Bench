@@ -1,0 +1,244 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>View Tickets</h2>
+    
+    
+    <div class="tab-content" id="ticketTabsContent">
+        <div class="tab-pane fade show active" id="open-tickets" role="tabpanel" aria-labelledby="open-tickets-tab">
+            <div class="form-group mt-3">
+                <label for="filterStore">Filter by Store:</label>
+                <select class="form-control" id="filterStore">
+                    <option value="all">All Stores</option>
+                    <!-- Options will be populated dynamically -->
+                </select>
+            </div>
+            
+            <div id="ticketsList">
+                <!-- Open tickets will be loaded here -->
+            </div>
+        </div>
+
+    <h2>View Resolved Tickets</h2>    
+    
+        <div class="tab-pane fade" id="resolved-tickets" role="tabpanel" aria-labelledby="resolved-tickets-tab">
+            <div class="form-group mt-3">
+                <label for="filterResolvedStore">Filter by Store:</label>
+                <select class="form-control" id="filterResolvedStore">
+                    <option value="all">All Stores</option>
+                    <!-- Options will be populated dynamically -->
+                </select>
+            </div>
+            
+            <div id="resolvedTicketsList">
+                <!-- Resolved tickets will be loaded here -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Load stores for filter
+    fetch('/api/stores')
+        .then(response => response.json())
+        .then(stores => {
+            const filterStore = document.getElementById('filterStore');
+            const filterResolvedStore = document.getElementById('filterResolvedStore');
+            
+            stores.forEach(store => {
+                const option = document.createElement('option');
+                option.value = store.id;
+                option.textContent = store.name;
+                filterStore.appendChild(option.cloneNode(true));
+                filterResolvedStore.appendChild(option);
+            });
+        });
+    
+    // Load open tickets
+    function loadTickets(storeId = 'all') {
+        const url = storeId === 'all' ? '/api/tickets' : `/api/tickets?store=${storeId}`;
+        
+        fetch(url)
+            .then(response => response.json())
+            .then(tickets => {
+                const ticketsList = document.getElementById('ticketsList');
+                ticketsList.innerHTML = '';
+                
+                if (tickets.length === 0) {
+                    ticketsList.innerHTML = '<p class="mt-3">No open tickets found.</p>';
+                    return;
+                }
+                
+                // Group tickets by store
+                const ticketsByStore = {};
+                tickets.forEach(ticket => {
+                    if (!ticketsByStore[ticket.store_name]) {
+                        ticketsByStore[ticket.store_name] = [];
+                    }
+                    ticketsByStore[ticket.store_name].push(ticket);
+                });
+                
+                // Display tickets
+                for (const storeName in ticketsByStore) {
+                    const storeSection = document.createElement('div');
+                    storeSection.className = 'card mb-4';
+                    
+                    const storeHeader = document.createElement('div');
+                    storeHeader.className = 'card-header';
+                    storeHeader.textContent = storeName;
+                    
+                    const ticketList = document.createElement('div');
+                    ticketList.className = 'list-group list-group-flush';
+                    
+                    ticketsByStore[storeName].forEach(ticket => {
+                        const ticketItem = document.createElement('div');
+                        ticketItem.className = 'list-group-item';
+                        
+                        const ticketDate = new Date(ticket.created_at).toLocaleString();
+                        
+                        ticketItem.innerHTML = `
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h5>Ticket #${ticket.id.substring(0, 8)}</h5>
+                                    <p class="mb-1">${ticket.description}</p>
+                                    <small class="text-muted">Created by ${ticket.created_by} on ${ticketDate}</small>
+                                    ${ticket.photos && ticket.photos.length > 0 ? `
+                                        <div class="mt-2">
+                                            <h6>Photos:</h6>
+                                            <div class="d-flex flex-wrap">
+                                                ${ticket.photos.map(photo => `
+                                                    <img src="/uploads/${photo}" class="img-thumbnail mr-2 mb-2" style="max-height: 100px;">
+                                                `).join('')}
+                                            </div>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                                <button class="btn btn-success resolve-btn" data-ticket-id="${ticket.id}">Resolve</button>
+                            </div>
+                        `;
+                        
+                        ticketList.appendChild(ticketItem);
+                    });
+                    
+                    storeSection.appendChild(storeHeader);
+                    storeSection.appendChild(ticketList);
+                    ticketsList.appendChild(storeSection);
+                }
+                
+                // Add event listeners to resolve buttons
+                document.querySelectorAll('.resolve-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const ticketId = this.getAttribute('data-ticket-id');
+                        if (confirm('Are you sure you want to mark this ticket as resolved?')) {
+                            resolveTicket(ticketId);
+                        }
+                    });
+                });
+            });
+    }
+    
+    // Load resolved tickets
+    function loadResolvedTickets(storeId = 'all') {
+        const url = storeId === 'all' ? '/api/resolved-tickets' : `/api/resolved-tickets?store=${storeId}`;
+        
+        fetch(url)
+            .then(response => response.json())
+            .then(tickets => {
+                const resolvedTicketsList = document.getElementById('resolvedTicketsList');
+                resolvedTicketsList.innerHTML = '';
+                
+                if (tickets.length === 0) {
+                    resolvedTicketsList.innerHTML = '<p class="mt-3">No resolved tickets found.</p>';
+                    return;
+                }
+                
+                // Group tickets by store
+                const ticketsByStore = {};
+                tickets.forEach(ticket => {
+                    if (!ticketsByStore[ticket.store_name]) {
+                        ticketsByStore[ticket.store_name] = [];
+                    }
+                    ticketsByStore[ticket.store_name].push(ticket);
+                });
+                
+                // Display tickets
+                for (const storeName in ticketsByStore) {
+                    const storeSection = document.createElement('div');
+                    storeSection.className = 'card mb-4';
+                    
+                    const storeHeader = document.createElement('div');
+                    storeHeader.className = 'card-header bg-light';
+                    storeHeader.textContent = storeName;
+                    
+                    const ticketList = document.createElement('div');
+                    ticketList.className = 'list-group list-group-flush';
+                    
+                    ticketsByStore[storeName].forEach(ticket => {
+                        const ticketItem = document.createElement('div');
+                        ticketItem.className = 'list-group-item';
+                        
+                        const createdDate = new Date(ticket.created_at).toLocaleString();
+                        const resolvedDate = new Date(ticket.resolved_at).toLocaleString();
+                        
+                        ticketItem.innerHTML = `
+                            <div>
+                                <h5>Ticket #${ticket.id.substring(0, 8)}</h5>
+                                <p class="mb-1">${ticket.description}</p>
+                                <small class="text-muted">Created by ${ticket.created_by} on ${createdDate}</small><br>
+                                <small class="text-success">Resolved by ${ticket.resolved_by} on ${resolvedDate}</small>
+                            </div>
+                        `;
+                        
+                        ticketList.appendChild(ticketItem);
+                    });
+                    
+                    storeSection.appendChild(storeHeader);
+                    storeSection.appendChild(ticketList);
+                    resolvedTicketsList.appendChild(storeSection);
+                }
+            });
+    }
+    
+    // Resolve ticket function
+    function resolveTicket(ticketId) {
+        fetch(`/api/tickets/${ticketId}/resolve`, {
+            method: 'POST'
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                alert('Ticket resolved successfully!');
+                loadTickets(); // Reload open tickets
+                loadResolvedTickets(); // Reload resolved tickets
+            } else {
+                alert('Error resolving ticket: ' + data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error resolving ticket. Please try again.');
+        });
+    }
+    
+    // Initial load
+    loadTickets();
+    loadResolvedTickets();
+    
+    // Filter change handlers
+    document.getElementById('filterStore').addEventListener('change', function() {
+        loadTickets(this.value);
+    });
+    
+    document.getElementById('filterResolvedStore').addEventListener('change', function() {
+        loadResolvedTickets(this.value);
+    });
+    
+    // Tab change handler to refresh resolved tickets when tab is shown
+    document.getElementById('resolved-tickets-tab').addEventListener('shown.bs.tab', function() {
+        loadResolvedTickets();
+    });
+});
+</script>
+{% endblock %}

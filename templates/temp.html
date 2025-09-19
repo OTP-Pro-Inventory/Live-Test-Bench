@@ -1,0 +1,10 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+    <div class="dashboard">
+        <h1>Welcome, {{ session['username'] }}!</h1>
+        <a href="/logout">Logout</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "layout_index.html" %}
+
+{% block title %}Dashboard - OTP Pro Inventory{% endblock %}
+
+{% block header_actions %}
+<div class="text-right">
+    <a href="{{ url_for('logout') }}" class="btn btn-danger">
+        <i class="fas fa-sign-out-alt btn-icon"></i> Logout
+    </a>
+</div>
+{% endblock %}
+
+{% block content %}
+    <div class="stats-grid">
+        <a href="{{ url_for('inventory') }}" class="card fade-in clickable-card">
+            <div class="card-header">
+                <h3><i class="fas fa-box btn-icon"></i> Total Items</h3>
+            </div>
+            <div class="stat-value" id="total-items">--</div>
+        </a>
+        
+        <a href="{{ url_for('low_stock') }}" class="card fade-in clickable-card">
+            <div class="card-header">
+                <h3><i class="fas fa-exclamation-triangle btn-icon"></i> Low Stock</h3>
+            </div>
+            <div class="stat-value" id="low-stock">--</div>
+        </a>
+        
+        <a href="{{ url_for('activity_log') }}" class="card fade-in clickable-card">
+            <div class="card-header">
+                <h3><i class="fas fa-history btn-icon"></i> Recent Activity</h3>
+            </div>
+            <div class="stat-value" id="recent-activity">--</div>
+        </a>
+
+    </div>
+
+    <div class="action-grid">
+        <a href="{{ url_for('inventory') }}" class="card action-card slide-up">
+            <i class="fas fa-boxes action-icon"></i>
+            <h3>Inventory</h3>
+            <p>Browse all items</p>
+        </a>
+        
+        <a href="{{ url_for('add_item') }}" class="card action-card slide-up">
+            <i class="fas fa-plus-circle action-icon"></i>
+            <h3>Add Item</h3>
+            <p>Add new inventory</p>
+        </a>
+        
+        <a href="{{ url_for('removals') }}" class="card action-card slide-up">
+            <i class="fas fa-history action-icon"></i>
+            <h3>Removals</h3>
+            <p>Track item removals</p>
+        </a>
+        
+        <a href="{{ url_for('activity_log') }}" class="card action-card slide-up">
+            <i class="fas fa-clipboard-list action-icon"></i>
+            <h3>Activity Log</h3>
+            <p>View all actions</p>
+        </a>
+    </div>
+
+    <!-- New section header for WTTP Management -->
+    <header class="section-header">
+        <h1><i class="fas fa-clipboard-check btn-icon"></i> WTTP Management</h1>
+        <p class="text-muted">Weekly Training Task Program tracking</p>
+    </header>
+
+    <div class="stats-grid">
+        <a href="{{ url_for('checklist') }}" class="card action-card slide-up">
+            <i class="fas fa-clipboard-check action-icon"></i>
+                <h3>Weekly Checklist</h3>
+            <p>Track NSN completion</p>
+        </a>
+        <a href="{{ url_for('store_groups') }}" class="card action-card slide-up">
+            <i class="fas fa-clipboard-check action-icon"></i>
+                <h3>NSN Groups</h3>
+            <p>List of all stores in order</p>
+        </a>
+    </div>
+
+    <!-- Updated Tickets Section -->
+    <header class="section-header">
+        <h1><i class="fas fa-ticket-alt btn-icon"></i> Support Tickets</h1>
+        <p class="text-muted">Create and manage support requests</p>
+    </header>
+
+    <div class="action-grid">
+        <a href="/create_ticket" class="card action-card slide-up">
+            <i class="fas fa-plus-circle action-icon"></i>
+            <h3>Create Ticket</h3>
+            <p>Report a new issue or request assistance</p>
+        </a>
+        
+        <a href="/view_tickets" class="card action-card slide-up">
+            <i class="fas fa-list-alt action-icon"></i>
+            <h3>View Tickets</h3>
+            <p>Check status of existing tickets</p>
+        </a>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('{{ url_for("get_stats") }}')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('total-items').textContent = data.total_items || '0';
+                    document.getElementById('low-stock').textContent = data.low_stock || '0';
+                    document.getElementById('recent-activity').textContent = data.recent_activity?.length || '0';
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    document.getElementById('total-items').textContent = '0';
+                    document.getElementById('low-stock').textContent = '0';
+                    document.getElementById('recent-activity').textContent = '0';
+                });
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,877 @@
+[
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-01T09:41:59.118202"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-01T11:19:02.534426"
+  },
+  {
+    "user": "rnihart",
+    "action": "Added item: Kitchen (ID: c0ddb752-9477-4fa9-aea1-0ff62689633a)",
+    "timestamp": "2025-07-01T12:56:35.168361"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-02T18:09:15.605620"
+  },
+  {
+    "user": "RS-POS",
+    "action": "User RS-POS logged in",
+    "timestamp": "2025-07-16T12:14:53.798221"
+  },
+  {
+    "user": "RS-POS",
+    "action": "Recorded removal: 1x Kitchen by RS-POS",
+    "timestamp": "2025-07-16T12:17:22.772201"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-16T12:20:16.678022"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-17T09:35:07.982423"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-17T10:27:09.215426"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged out",
+    "timestamp": "2025-07-17T10:27:40.591163"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-17T12:11:45.051562"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-19T13:52:28.024062"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-20T13:44:19.946319"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-21T11:34:50.781348"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged out",
+    "timestamp": "2025-07-21T11:38:27.087397"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-23T11:41:45.618413"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged out",
+    "timestamp": "2025-07-23T11:42:46.891967"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T08:57:40.334677"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T09:27:14.775596"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: KVS BumpBar (ID: 3e0b3216-7d32-4382-85ca-98f2c73a233c)",
+    "timestamp": "2025-07-24T09:29:43.278486"
+  },
+  {
+    "user": "bgaines",
+    "action": "Recorded removal: 5x Kitchen by Bruce",
+    "timestamp": "2025-07-24T09:30:49.734770"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T09:37:58.282579"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T11:49:13.782885"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T12:27:12.633529"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: Drink BumpBar (ID: 6c62f6bf-9118-4fc2-b6db-525ec1a62e74)",
+    "timestamp": "2025-07-24T12:33:05.808295"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: DT-Present BumpBar (ID: 34361b07-4b73-40ba-9ee3-443642a44e80)",
+    "timestamp": "2025-07-24T12:39:50.160305"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-24T12:40:04.877787"
+  },
+  {
+    "user": "rnihart",
+    "action": "Recorded removal: 1x Drink BumpBar by Randy",
+    "timestamp": "2025-07-24T12:40:47.763626"
+  },
+  {
+    "user": "rnihart",
+    "action": "Recorded removal: 1x KVS BumpBar by Randy",
+    "timestamp": "2025-07-24T12:41:16.992478"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: DT Runner BumpBar (ID: ce2ce258-5af7-4724-8ec4-e3298e158378)",
+    "timestamp": "2025-07-24T12:43:01.556501"
+  },
+  {
+    "user": "rnihart",
+    "action": "Recorded removal: 1x DT Runner BumpBar by Randy",
+    "timestamp": "2025-07-24T12:44:38.714226"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: (OLD) Fc Expo BumpBar (ID: f55adfe9-3510-47f3-ad0c-87fa740447b4)",
+    "timestamp": "2025-07-24T12:45:22.967172"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: FC/Best Burger BumpBar (ID: 373623cc-1abe-430e-8b00-af1fc0be1a64)",
+    "timestamp": "2025-07-24T12:47:08.501343"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: UHC eProd BumpBar (ID: a62d0bf4-3196-4141-aea2-232b496a084b)",
+    "timestamp": "2025-07-24T12:50:32.143600"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: Parked BumpBar (ID: 968e4023-4e89-4ef8-ab86-d0f87e8aff17)",
+    "timestamp": "2025-07-24T12:52:05.755711"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: Handheld Scanners (ID: a6b8c408-14e4-42a7-8c2c-edfeefb8133f)",
+    "timestamp": "2025-07-24T12:53:38.171788"
+  },
+  {
+    "user": "rnihart",
+    "action": "Recorded removal: 1x FC/Best Burger BumpBar by Randy",
+    "timestamp": "2025-07-24T13:02:24.624213"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged out",
+    "timestamp": "2025-07-24T13:02:46.408063"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-24T13:02:47.416774"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T13:42:40.738749"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged out",
+    "timestamp": "2025-07-24T13:42:42.151221"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T13:42:47.729590"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: P400 PYMT BRKT (ID: b6a8079c-a869-4db0-a58a-a76282e52f2f)",
+    "timestamp": "2025-07-24T13:46:13.746129"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: ThinkCentre TinySandwich Kit (ID: e1397273-8285-47ac-b289-4024d8ba2525)",
+    "timestamp": "2025-07-24T13:50:36.531089"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: Lenovo ThinkCenter Controller for KVS/Kisok (ID: f8ed2b60-28ad-4113-83c0-6bff31b26b79)",
+    "timestamp": "2025-07-24T13:55:02.181691"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-24T14:02:38.978759"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged out",
+    "timestamp": "2025-07-24T14:04:25.924792"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T14:09:58.462771"
+  },
+  {
+    "user": "bgaines",
+    "action": "Added item: Stratacache (ID: 8e5a4839-aa81-4317-923b-ac4798067daa)",
+    "timestamp": "2025-07-24T14:14:58.392733"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-24T17:22:48.517589"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T17:23:15.042386"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-24T17:23:16.724664"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged out",
+    "timestamp": "2025-07-24T18:08:40.962809"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-24T18:08:42.720285"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-24T18:33:17.201301"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-25T10:10:09.705739"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-25T10:10:55.419934"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-25T14:41:34.724747"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-25T19:21:55.994105"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-26T11:20:34.170540"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-26T15:00:16.012312"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged out",
+    "timestamp": "2025-07-26T15:03:39.357857"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-26T15:04:15.879735"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-26T15:08:30.775506"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-26T15:09:33.385691"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-26T15:14:59.953442"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-26T15:19:53.074246"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-26T17:18:39.090703"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-26T18:14:58.806545"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-26T18:15:51.483158"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-26T18:17:23.727172"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T01:10:16.829221"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged out",
+    "timestamp": "2025-07-27T01:14:05.180231"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T02:54:20.243679"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T03:17:49.568279"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged out",
+    "timestamp": "2025-07-27T03:23:57.350759"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T03:27:03.466287"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged out",
+    "timestamp": "2025-07-27T03:27:09.543837"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T03:34:01.500067"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged out",
+    "timestamp": "2025-07-27T03:34:21.254873"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T03:34:38.926610"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T03:41:54.734272"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T03:47:08.190884"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T03:51:57.911421"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T13:59:21.034002"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-27T14:00:52.625352"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-27T16:00:02.304546"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-07-27T21:16:36.643132"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-29T16:45:15.323478"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-30T12:28:21.645595"
+  },
+  {
+    "user": "idavis",
+    "action": "User idavis logged in",
+    "timestamp": "2025-07-30T12:29:39.883952"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-07-30T12:29:47.612185"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-30T12:32:21.763904"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged out",
+    "timestamp": "2025-07-30T12:34:04.994879"
+  },
+  {
+    "user": "Shelby",
+    "action": "User Shelby logged in",
+    "timestamp": "2025-07-30T12:48:58.519292"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-07-30T20:33:59.106551"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-08-01T14:32:23.788506"
+  },
+  {
+    "user": "rnihart",
+    "action": "Increased quantity: 1x FC/Best Burger BumpBar (now 6)",
+    "timestamp": "2025-08-01T14:32:46.449077"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-08-05T17:53:18.479764"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-08-08T13:16:59.455283"
+  },
+  {
+    "user": "rnihart",
+    "action": "Recorded removal: 1x FC/Best Burger BumpBar by Randy",
+    "timestamp": "2025-08-08T13:17:55.737000"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged out",
+    "timestamp": "2025-08-08T13:18:07.706136"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-08-14T14:05:23.358142"
+  },
+  {
+    "user": "Shelby",
+    "action": "User Shelby logged in",
+    "timestamp": "2025-08-26T13:19:00.130945"
+  },
+  {
+    "user": "Shelby",
+    "action": "User Shelby logged in",
+    "timestamp": "2025-08-26T13:19:01.541909"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-03T23:30:37.424069"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-03T23:50:31.190386"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged out",
+    "timestamp": "2025-09-04T00:04:38.721927"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-04T00:04:46.589572"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-04T00:30:48.439530"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-04T15:23:49.485249"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-04T17:39:35.449758"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-04T17:42:09.189366"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-04T17:46:24.498727"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-04T21:38:02.093971"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-09-05T22:37:45.609093"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-06T20:11:36.190247"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-07T14:15:07.709071"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-09-08T14:37:59.238358"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-08T17:27:23.687376"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-09T10:44:49.078813"
+  },
+  {
+    "user": "Shelby",
+    "action": "User Shelby logged in",
+    "timestamp": "2025-09-09T11:58:05.032114"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-09T11:58:25.968406"
+  },
+  {
+    "user": "Shelby",
+    "action": "User Shelby logged in",
+    "timestamp": "2025-09-09T12:18:15.126450"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-09T12:23:14.374106"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-09T13:15:57.876586"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-09-09T14:09:36.352218"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-09T14:11:26.656343"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-09-09T16:10:41.894777"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-09T23:21:06.275681"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-09T23:21:06.786684"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-10T08:01:23.777050"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-09-10T10:03:34.610511"
+  },
+  {
+    "user": "idavis",
+    "action": "User idavis logged in",
+    "timestamp": "2025-09-10T10:04:03.036390"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-09-10T13:41:07.273497"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-10T15:46:39.962644"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-10T20:07:53.365096"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T09:05:01.863914"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T09:05:02.377142"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T10:09:05.779719"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T10:40:35.056458"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T11:25:26.039999"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T11:46:05.732403"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T13:12:31.483409"
+  },
+  {
+    "user": "rnihart",
+    "action": "User rnihart logged in",
+    "timestamp": "2025-09-11T13:53:55.073314"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T13:54:34.013805"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T14:24:02.602868"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T19:24:08.572618"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-11T19:25:51.947924"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store Caldwell: Printer missing cap...",
+    "timestamp": "2025-09-11T19:26:38.649798"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store Caldwell: This is a test...",
+    "timestamp": "2025-09-11T19:26:59.398542"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store I-84: Test of multistore...",
+    "timestamp": "2025-09-11T19:27:30.035471"
+  },
+  {
+    "user": "sallen",
+    "action": "Resolved ticket for store I-84: Test of multistore...",
+    "timestamp": "2025-09-11T19:42:04.076387"
+  },
+  {
+    "user": "sallen",
+    "action": "Resolved ticket for store Caldwell: This is a test...",
+    "timestamp": "2025-09-11T19:42:14.608662"
+  },
+  {
+    "user": "sallen",
+    "action": "Resolved ticket for store Caldwell: Printer missing cap...",
+    "timestamp": "2025-09-11T19:42:17.128771"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-11T19:52:09.899406"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-11T20:14:31.291529"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store I-84: Test...",
+    "timestamp": "2025-09-11T20:14:57.004026"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store Franklin: Habaneros ...",
+    "timestamp": "2025-09-11T20:15:12.366285"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store I-84: Bundle of joy for the first ...",
+    "timestamp": "2025-09-11T20:15:28.810832"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged out",
+    "timestamp": "2025-09-11T20:16:32.458237"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T20:16:39.034606"
+  },
+  {
+    "user": "bgaines",
+    "action": "Resolved ticket for store I-84: Test...",
+    "timestamp": "2025-09-11T20:16:49.758595"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-11T21:02:27.022652"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store Nampa: awdawdawdawdawdaad...",
+    "timestamp": "2025-09-11T21:02:38.514465"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store Caldwell: awddawdawddawdad...",
+    "timestamp": "2025-09-11T21:02:42.518938"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store Nampa: Test of new ID system 1...",
+    "timestamp": "2025-09-11T21:03:46.567142"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store Caldwell: Test of new ID system 2...",
+    "timestamp": "2025-09-11T21:03:54.151204"
+  },
+  {
+    "user": "sallen",
+    "action": "Created ticket for store Orchard: Test of new ID system 3...",
+    "timestamp": "2025-09-11T21:04:03.353180"
+  },
+  {
+    "user": "bgaines",
+    "action": "Created ticket for store Eagle: Test of new ID system 7...",
+    "timestamp": "2025-09-11T21:16:44.501253"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged in",
+    "timestamp": "2025-09-11T21:48:23.004972"
+  },
+  {
+    "user": "bgaines",
+    "action": "User bgaines logged out",
+    "timestamp": "2025-09-11T21:48:28.869413"
+  },
+  {
+    "user": "Admin",
+    "action": "User Admin logged in",
+    "timestamp": "2025-09-11T21:48:51.922879"
+  },
+  {
+    "user": "Admin",
+    "action": "Checklist reset by Admin",
+    "timestamp": "2025-09-11T21:49:03.886109"
+  },
+  {
+    "user": "sallen",
+    "action": "User sallen logged in",
+    "timestamp": "2025-09-15T17:25:49.349269"
+  }
+]

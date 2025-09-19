@@ -1,0 +1,481 @@
+{% extends "layout.html" %}
+
+{% block title %}Inventory - OTP Pro Inventory{% endblock %}
+
+{% block header_title %}<i class="fas fa-boxes btn-icon"></i> Inventory Management{% endblock %}
+
+
+{% block extra_css %}
+<style>
+    .item-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+    }
+    .btn-add-quantity {
+        background-color: var(--success);
+        color: white;
+    }
+    .btn-add-quantity:hover {
+        background-color: #3aa8d1;
+        transform: translateY(-2px);
+    }
+    .btn-add-quantity:disabled {
+        opacity: 0.7;
+        transform: none !important;
+    }
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    .fa-spin {
+        animation: spin 1s linear infinite;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="toolbar">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="Search inventory..." oninput="filterInventory()">
+        </div>
+        <select id="shelfFilter" class="form-control" onchange="filterInventory()">
+            <option value="">All Shelves</option>
+            <option value="R">R (Randy's Office)</option>
+            <option value="A">A (Warehouse Storage)</option>
+            <option value="B">B (Warehouse Storage)</option>
+            <option value="C">C (Warehouse Storage)</option>
+            <option value="D">D (Warehouse Storage)</option>
+            <option value="E">E (Warehouse Storage)</option>
+            <option value="F">F (Warehouse Storage)</option>
+            <option value="G">G (Warehouse Storage)</option>
+            <option value="H">H (Warehouse Storage)</option>
+            <option value="I">I (Warehouse Storage)</option>
+            <option value="W">W (Warehouse Storage)</option>
+            <option value="X">X (Warehouse Storage)</option>
+            <option value="Y">Y (Warehouse Storage)</option>
+            <option value="Z">Z (Warehouse Storage)</option>
+        </select>
+        <a href="{{ url_for('add_item') }}" class="btn btn-primary">
+            <i class="fas fa-plus-circle btn-icon"></i> New Item
+        </a>
+        <button class="btn btn-primary" onclick="printInventoryReport()">
+            <i class="fas fa-print btn-icon"></i> Print Inventory
+        </button>
+    </div>
+
+    <div class="inventory-summary">
+        <span class="badge">
+            <i class="fas fa-box"></i> <span id="total-count">0</span> items
+        </span>
+        <span class="badge warning">
+            <i class="fas fa-exclamation-triangle"></i> <span id="low-count">0</span> low stock
+        </span>
+    </div>
+
+    <div id="inventory-list" class="inventory-grid"></div>
+
+    <!-- Removal Modal -->
+    <div id="removalModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-minus-circle btn-icon"></i> Remove Items</h3>
+                <button class="btn btn-icon" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Employee</label>
+                    <select id="employeeName" class="form-control" required>
+                        <option value="" disabled selected>Select Employee</option>
+                        <option>Steven</option>
+                        <option>Randy</option>
+                        <option>Inace</option>
+                        <option>RS-POS</option>
+                        <option>Bruce</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Quantity to Remove</label>
+                    <input type="number" id="removalAmount" class="form-control" 
+                           placeholder="Enter quantity" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Purpose</label>
+                    <textarea id="removalPurpose" class="form-control" 
+                              placeholder="Reason for removal" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Store</label>
+                    <select id="storeSelect" class="form-control">
+                        <option value="" disabled selected>Select Store</option>
+                        <option>NSN 00249</option>
+                        <option>NSN 02743</option>
+                        <option>NSN 03568</option>
+                        <option>NSN 04289</option>
+                        <option>NSN 04952</option>
+                        <option>NSN 05582</option>
+                        <option>NSN 07873</option>
+                        <option>NSN 10172</option>
+                        <option>NSN 11887</option>
+                        <option>NSN 13630</option>
+                        <option>NSN 13903</option>
+                        <option>NSN 15034</option>
+                        <option>NSN 16113</option>
+                        <option>NSN 19731</option>
+                        <option>NSN 22567</option>
+                        <option>NSN 23720</option>
+                        <option>NSN 23746</option>
+                        <option>NSN 23754</option>
+                        <option>NSN 26301</option>
+                        <option>NSN 31936</option>
+                        <option>NSN 32394</option>
+                        <option>NSN 32649</option>
+                        <option>NSN 33785</option>
+                        <option>NSN 36682</option>
+                        <option>NSN 38663</option>
+                        <option>NSN 39558</option>
+                        <option>NSN 39880</option>
+                        <option>NSN 43339</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-danger" onclick="confirmRemoval()">
+                    <i class="fas fa-minus btn-icon"></i> Confirm Removal
+                </button>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script>
+        let currentItemId = null;
+        let allInventoryItems = [];
+
+        async function loadInventory() {
+            try {
+                const response = await fetch('{{ url_for("get_inventory") }}');
+                if (!response.ok) throw new Error('Failed to load inventory');
+                allInventoryItems = await response.json();
+                displayInventory(allInventoryItems);
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Error loading inventory: ' + error.message, 'error');
+            }
+        }
+
+        function filterInventory() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const shelfFilter = document.getElementById('shelfFilter').value.toUpperCase();
+            
+            const filteredItems = allInventoryItems.filter(item => {
+                if (shelfFilter && (!item.category || item.category[0] !== shelfFilter)) {
+                    return false;
+                }
+                
+                return (
+                    item.name.toLowerCase().includes(searchTerm) || 
+                    (item.upc && item.upc.toLowerCase().includes(searchTerm)) ||
+                    (item.model && item.model.toLowerCase().includes(searchTerm)) ||
+                    (item.category && item.category.toLowerCase().includes(searchTerm))
+                );
+            });
+            
+            displayInventory(filteredItems);
+        }
+
+        function displayInventory(items) {
+            const container = document.getElementById('inventory-list');
+            container.innerHTML = '';
+            
+            let lowStockCount = 0;
+            
+            items.forEach(item => {
+                const itemElement = document.createElement('div');
+                itemElement.className = 'inventory-item';
+                
+                if (item.quantity < (item.threshold || 5)) {
+                    itemElement.classList.add('low-stock');
+                    lowStockCount++;
+                }
+                
+                itemElement.innerHTML = `
+                    <div class="item-header">
+                        <h3>${item.name}</h3>
+                        <span class="item-quantity ${item.quantity < (item.threshold || 5) ? 'warning' : ''}">
+                            ${item.quantity} in stock
+                        </span>
+                    </div>
+                    <div class="item-details">
+                        <p><i class="fas fa-barcode"></i> ${item.upc || 'No UPC'}</p>
+                        <p><i class="fas fa-microchip"></i> ${item.model || 'No model'}</p>
+                        <p><i class="fas fa-tag"></i> ${item.category || 'Uncategorized'}</p>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-outline" onclick="openRemovalModal('${item.id}')">
+                            <i class="fas fa-minus btn-icon"></i> Remove
+                        </button>
+                        <button class="btn btn-add-quantity" onclick="increaseQuantity(event, '${item.id}', '${item.name}')">
+                            <i class="fas fa-plus btn-icon"></i> Add Stock
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(itemElement);
+            });
+            
+            document.getElementById('total-count').textContent = items.length;
+            document.getElementById('low-count').textContent = lowStockCount;
+        }
+        
+        async function increaseQuantity(event, itemId, itemName) {
+            const amount = prompt(`How many units of ${itemName} would you like to add?`, "1");
+            
+            if (amount === null) return;
+            
+            const quantity = parseInt(amount);
+            if (isNaN(quantity)) {
+                showAlert('Please enter a valid number', 'error');
+                return;
+            }
+            if (quantity <= 0) {
+                showAlert('Quantity must be greater than zero', 'error');
+                return;
+            }
+
+            try {
+                const addBtn = event.target;
+                addBtn.innerHTML = '<i class="fas fa-spinner fa-spin btn-icon"></i> Adding...';
+                addBtn.disabled = true;
+
+                const response = await fetch('/api/increase-quantity', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        itemId: itemId,
+                        amount: quantity
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.message || 'Failed to increase quantity');
+                }
+
+                showAlert(`Added ${quantity} units to ${itemName} (New total: ${result.newQuantity})`, 'success');
+                loadInventory();
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Failed to increase quantity: ' + error.message, 'error');
+            } finally {
+                const buttons = document.querySelectorAll('.btn-add-quantity');
+                buttons.forEach(btn => {
+                    btn.innerHTML = '<i class="fas fa-plus btn-icon"></i> Add Stock';
+                    btn.disabled = false;
+                });
+            }
+        }
+        
+        function openRemovalModal(itemId) {
+            currentItemId = itemId;
+            document.getElementById('removalModal').classList.add('active');
+        }
+        
+        function printInventoryReport() {
+            const groupedItems = {};
+            allInventoryItems.forEach(item => {
+                const shelf = item.category ? item.category[0].toUpperCase() : 'Uncategorized';
+                if (!groupedItems[shelf]) {
+                    groupedItems[shelf] = [];
+                }
+                groupedItems[shelf].push(item);
+            });
+
+            const sortedShelves = Object.keys(groupedItems).sort();
+            
+            let printContent = `
+                <style>
+                    @page { size: A4; margin: 1cm; }
+                    body { font-family: Arial, sans-serif; }
+                    h1 { text-align: center; margin-bottom: 20px; }
+                    h2 { background: #f0f0f0; padding: 5px; margin: 15px 0 5px 0; }
+                    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                    th { text-align: left; border-bottom: 2px solid #000; padding: 5px; }
+                    td { padding: 5px; border-bottom: 1px solid #ddd; }
+                    .count { text-align: right; width: 60px; }
+                    .actual { width: 60px; border-left: 1px solid #000; }
+                    .header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+                    .date { font-size: 0.9em; }
+                </style>
+                <h1>Inventory Report</h1>
+                <div class="header">
+                    <div class="date">Generated: ${new Date().toLocaleDateString()}</div>
+                    <div class="page-counter">Page: <span class="pageNumber"></span></div>
+                </div>
+            `;
+
+            sortedShelves.forEach(shelf => {
+                printContent += `<h2>Shelf ${shelf} (${getShelfName(shelf)})</h2>`;
+                printContent += `
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item Name</th>
+                                <th>Model</th>
+                                <th class="count">System Qty</th>
+                                <th class="actual">Actual Qty</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                `;
+
+                groupedItems[shelf].sort((a, b) => a.name.localeCompare(b.name)).forEach(item => {
+                    printContent += `
+                        <tr>
+                            <td>${item.name}</td>
+                            <td>${item.model || ''}</td>
+                            <td class="count">${item.quantity}</td>
+                            <td class="actual"></td>
+                        </tr>
+                    `;
+                });
+
+                printContent += `</tbody></table>`;
+            });
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            
+            printWindow.onload = function() {
+                const pages = printWindow.document.querySelectorAll('table');
+                pages.forEach((page, index) => {
+                    const pageNumber = page.querySelector('.pageNumber');
+                    if (pageNumber) {
+                        pageNumber.textContent = index + 1;
+                    }
+                });
+                setTimeout(() => {
+                    printWindow.print();
+                }, 250);
+            };
+        }
+
+        function getShelfName(shelfCode) {
+            const shelfNames = {
+                'R': "Randy's Office",
+                'A': "Warehouse Storage",
+                'B': "Warehouse Storage",
+                'C': "Warehouse Storage",
+                'D': "Warehouse Storage",
+                'E': "Warehouse Storage",
+                'F': "Warehouse Storage",
+                'G': "Warehouse Storage",
+                'H': "Warehouse Storage",
+                'I': "Warehouse Storage",
+                'W': "Warehouse Storage",
+                'X': "Warehouse Storage",
+                'Y': "Warehouse Storage",
+                'Z': "Warehouse Storage"
+            };
+            return shelfNames[shelfCode] || 'Other';
+        }
+
+        function closeModal() {
+            document.getElementById('removalModal').classList.remove('active');
+            currentItemId = null;
+            document.getElementById('employeeName').value = '';
+            document.getElementById('removalAmount').value = '';
+            document.getElementById('removalPurpose').value = '';
+            document.getElementById('storeSelect').value = '';
+        }
+
+        async function confirmRemoval() {
+            const employee = document.getElementById('employeeName').value;
+            const amount = parseInt(document.getElementById('removalAmount').value);
+            const purpose = document.getElementById('removalPurpose').value;
+            const store = document.getElementById('storeSelect').value;
+
+            if (!employee || !amount || !purpose || !store) {
+                showAlert('Please fill all required fields', 'warning');
+                return;
+            }
+
+            try {
+                const response = await fetch('{{ url_for("record_removal") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        itemId: currentItemId,
+                        amount: amount,
+                        employee: employee,
+                        purpose: purpose,
+                        store: store
+                    })
+                });
+
+                const result = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(result.message || 'Failed to record removal');
+                }
+
+                showAlert('Removal recorded successfully', 'success');
+                closeModal();
+                loadInventory();
+            } catch (error) {
+                console.error('Error:', error);
+                showAlert('Failed to record removal: ' + error.message, 'error');
+            }
+        }
+
+        function showAlert(message, type) {
+            const existingAlerts = document.querySelectorAll('.alert');
+            existingAlerts.forEach(alert => alert.remove());
+
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert ${type}`;
+            alertDiv.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '20px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.padding = '15px 20px';
+            alertDiv.style.borderRadius = 'var(--radius-md)';
+            alertDiv.style.background = type === 'success' ? 'var(--success)' : 'var(--danger)';
+            alertDiv.style.color = 'white';
+            alertDiv.style.boxShadow = 'var(--shadow-md)';
+            alertDiv.style.zIndex = '1000';
+            alertDiv.style.display = 'flex';
+            alertDiv.style.alignItems = 'center';
+            alertDiv.style.gap = '10px';
+            alertDiv.style.animation = 'slideUp 0.3s ease forwards';
+            
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => alertDiv.remove(), 300);
+            }, 4000);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadInventory);
+    </script>
+{% endblock %}

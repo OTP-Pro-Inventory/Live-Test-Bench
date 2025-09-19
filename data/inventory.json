@@ -1,0 +1,132 @@
+[
+  {
+    "id": "3e0b3216-7d32-4382-85ca-98f2c73a233c",
+    "name": "KVS BumpBar",
+    "upc": "K4635-01",
+    "model": "KBA-M4220A-MFY-15-PAR",
+    "quantity": 6,
+    "threshold": 8,
+    "category": "R0101",
+    "timestamp": "2025-07-24T09:29:43.274792"
+  },
+  {
+    "id": "6c62f6bf-9118-4fc2-b6db-525ec1a62e74",
+    "name": "Drink BumpBar",
+    "upc": "7192-0664-9900",
+    "model": "KBA-M4220A-AMA-15",
+    "quantity": 3,
+    "threshold": 5,
+    "category": "R0102",
+    "timestamp": "2025-07-24T12:33:05.804235"
+  },
+  {
+    "id": "34361b07-4b73-40ba-9ee3-443642a44e80",
+    "name": "DT-Present BumpBar",
+    "upc": "7182-0669-9900",
+    "model": "KBA-M4220A-DT-BVS-15",
+    "quantity": 4,
+    "threshold": 5,
+    "category": "R0103",
+    "timestamp": "2025-07-24T12:39:50.155785"
+  },
+  {
+    "id": "ce2ce258-5af7-4724-8ec4-e3298e158378",
+    "name": "DT Runner BumpBar",
+    "upc": "7182-0668-9900",
+    "model": "KBA-M4220A-DTR-15",
+    "quantity": 7,
+    "threshold": 5,
+    "category": "R0104",
+    "timestamp": "2025-07-24T12:43:01.521452"
+  },
+  {
+    "id": "f55adfe9-3510-47f3-ad0c-87fa740447b4",
+    "name": "(OLD) Fc Expo BumpBar",
+    "upc": "7182-0663-9900",
+    "model": "KBA-M4220A-FCHO-15",
+    "quantity": 1,
+    "threshold": 1,
+    "category": "R0106",
+    "timestamp": "2025-07-24T12:45:22.962545"
+  },
+  {
+    "id": "373623cc-1abe-430e-8b00-af1fc0be1a64",
+    "name": "FC/Best Burger BumpBar",
+    "upc": "K4646-04",
+    "model": "KBA-M3632F-DB-BRK-PAR",
+    "quantity": 5,
+    "threshold": 8,
+    "category": "R0105",
+    "timestamp": "2025-07-24T12:47:08.496805"
+  },
+  {
+    "id": "a62d0bf4-3196-4141-aea2-232b496a084b",
+    "name": "UHC eProd BumpBar",
+    "upc": "K4644-02A",
+    "model": "KBA-M4220A-UHC15A-PAR",
+    "quantity": 3,
+    "threshold": 3,
+    "category": "R0201",
+    "timestamp": "2025-07-24T12:50:32.138929"
+  },
+  {
+    "id": "968e4023-4e89-4ef8-ab86-d0f87e8aff17",
+    "name": "Parked BumpBar",
+    "upc": "7182-0666-9900",
+    "model": "KBA-M4220A-PRK-15",
+    "quantity": 2,
+    "threshold": 3,
+    "category": "R0202",
+    "timestamp": "2025-07-24T12:52:05.750818"
+  },
+  {
+    "id": "a6b8c408-14e4-42a7-8c2c-edfeefb8133f",
+    "name": "Handheld Scanners",
+    "upc": "1960GSR-2USB-MCDK",
+    "model": "1960",
+    "quantity": 4,
+    "threshold": 5,
+    "category": "R0203",
+    "timestamp": "2025-07-24T12:53:38.166759"
+  },
+  {
+    "id": "b6a8079c-a869-4db0-a58a-a76282e52f2f",
+    "name": "P400 PYMT BRKT",
+    "upc": "7182-3625-9900",
+    "model": "M500-010-09-WWB",
+    "quantity": 31,
+    "threshold": 5,
+    "category": "A0101",
+    "timestamp": "2025-07-24T13:46:13.741021"
+  },
+  {
+    "id": "e1397273-8285-47ac-b289-4024d8ba2525",
+    "name": "ThinkCentre TinySandwich Kit",
+    "upc": "191376177356",
+    "model": "4XH0N04098",
+    "quantity": 16,
+    "threshold": 5,
+    "category": "A0102",
+    "timestamp": "2025-07-24T13:50:36.525696"
+  },
+  {
+    "id": "f8ed2b60-28ad-4113-83c0-6bff31b26b79",
+    "name": "Lenovo ThinkCenter Controller M625q",
+    "upc": "196379961742",
+    "model": "M4743-01A",
+    "quantity": 11,
+    "threshold": 5,
+    "category": "A0205",
+    "timestamp": "2025-07-24T13:55:02.176078"
+  },
+  {
+    "id": "8e5a4839-aa81-4317-923b-ac4798067daa",
+    "name": "Stratacache",
+    "upc": "250-1B302-A02RA",
+    "model": "NG-2-64",
+    "quantity": 12,
+    "threshold": 5,
+    "category": "A0301",
+    "timestamp": "2025-07-24T14:14:58.387148"
+  }
+]

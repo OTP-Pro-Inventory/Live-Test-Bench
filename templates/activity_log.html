@@ -1,0 +1,189 @@
+{% extends "layout.html" %}
+
+{% block title %}Activity Log - OTP Pro Inventory{% endblock %}
+
+{% block header_title %}<i class="fas fa-clipboard-list btn-icon"></i> Activity Log{% endblock %}
+
+{% block header %}
+    {{ super() }}
+    <div class="header-actions">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">
+            <i class="fas fa-home btn-icon"></i> Dashboard
+        </a>
+        <button class="btn btn-primary btn-print" onclick="printActivityLog()">
+            <i class="fas fa-print btn-icon"></i> Print Log
+        </button>
+        <a href="{{ url_for('logout') }}" class="btn btn-danger">
+            <i class="fas fa-sign-out-alt btn-icon"></i> Logout
+        </a>
+    </div>
+{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <div class="flex-between">
+                <h3><i class="fas fa-history btn-icon"></i> System Activities</h3>
+                <div class="actions">
+                     <button class="btn btn-primary btn-print" onclick="printActivityLog()">
+                        <i class="fas fa-print btn-icon"></i> Print Log
+                    </button>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <div class="activity-list" id="activity-log-container">
+                <!-- Activities will be loaded here -->
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script>
+        let allActivities = [];
+
+        async function loadActivityLog() {
+            try {
+                const response = await fetch('/api/activity');
+                allActivities = await response.json();
+                
+                const container = document.getElementById('activity-log-container');
+                container.innerHTML = '';
+                
+                if (allActivities.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-info-circle"></i>
+                            <p>No activities logged yet</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                allActivities.reverse().forEach(activity => {
+                    const entry = document.createElement('div');
+                    entry.className = 'activity-entry';
+                    
+                    const date = new Date(activity.timestamp);
+                    const timeString = date.toLocaleTimeString();
+                    const dateString = date.toLocaleDateString();
+                    
+                    entry.innerHTML = `
+                        <div class="activity-icon">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="activity-content">
+                            <div class="activity-header">
+                                <strong>${activity.user}</strong>
+                                <span class="activity-time">${timeString} • ${dateString}</span>
+                            </div>
+                            <div class="activity-message">${activity.action}</div>
+                        </div>
+                    `;
+                    
+                    container.appendChild(entry);
+                });
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('activity-log-container').innerHTML = `
+                    <div class="empty-state error">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Failed to load activities</p>
+                    </div>
+                `;
+            }
+        }
+
+        function printActivityLog() {
+            let printContent = `
+                <style>
+                    @page { size: A4; margin: 1cm; }
+                    body { font-family: Arial, sans-serif; }
+                    h1 { text-align: center; margin-bottom: 20px; }
+                    table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+                    th { text-align: left; border-bottom: 2px solid #000; padding: 5px; }
+                    td { padding: 5px; border-bottom: 1px solid #ddd; }
+                    .header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+                    .date { font-size: 0.9em; }
+                </style>
+                <h1>Activity Log Report</h1>
+                <div class="header">
+                    <div class="date">Generated: ${new Date().toLocaleDateString()}</div>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>User</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            allActivities.forEach(activity => {
+                const date = new Date(activity.timestamp);
+                printContent += `
+                    <tr>
+                        <td>${date.toLocaleDateString()} ${date.toLocaleTimeString()}</td>
+                        <td>${activity.user}</td>
+                        <td>${activity.action}</td>
+                    </tr>
+                `;
+            });
+
+            printContent += `</tbody></table>`;
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(printContent);
+            printWindow.document.close();
+            
+            setTimeout(() => {
+                printWindow.print();
+            }, 250);
+        }
+        
+        async function clearActivityLog() {
+            if (confirm('Are you sure you want to clear the activity log? This cannot be undone.')) {
+                try {
+                    const response = await fetch('/api/activity', {
+                        method: 'DELETE'
+                    });
+                    
+                    if (response.ok) {
+                        loadActivityLog();
+                        showAlert('Activity log cleared successfully', 'success');
+                    } else {
+                        throw new Error('Failed to clear log');
+                    }
+                } catch (error) {
+                    console.error('Error:', error);
+                    showAlert('Error clearing activity log: ' + error.message, 'error');
+                }
+            }
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type}`;
+            alertDiv.textContent = message;
+            alertDiv.style.position = 'fixed';
+            alertDiv.style.top = '20px';
+            alertDiv.style.right = '20px';
+            alertDiv.style.padding = '10px 20px';
+            alertDiv.style.borderRadius = '4px';
+            alertDiv.style.backgroundColor = type === 'error' ? '#f8d7da' : '#d4edda';
+            alertDiv.style.color = type === 'error' ? '#721c24' : '#155724';
+            alertDiv.style.zIndex = '1000';
+            
+            document.body.appendChild(alertDiv);
+            setTimeout(() => alertDiv.remove(), 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadActivityLog);
+    </script>
+{% endblock %}

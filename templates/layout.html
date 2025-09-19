@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}OTP Pro Inventory{% endblock %}</title>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- PWA -->
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="OTP Inventory">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icons/icon-192x192.png') }}">
+    <meta name="theme-color" content="#3a56d4">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+    
+    <!-- Base styles that should persist across all pages -->
+    <style>
+        /* Header Navigation Styles */
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: var(--radius-md);
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .back-button:hover {
+            background-color: rgba(67, 97, 238, 0.2);
+            transform: translateX(-3px);
+        }
+        
+        .back-button i {
+            font-size: 0.9em;
+        }
+        
+        @media (max-width: 768px) {
+            .header-nav {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+            
+            .nav-left {
+                width: 100%;
+            }
+        }
+
+        /* Footer Styles */
+        .footer {
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid rgba(0,0,0,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Container Styles */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--space-xl);
+        }
+    </style>
+    
+    {% block extra_css %}
+    <!-- Template-specific CSS will be inserted here -->
+    {% endblock %}
+</head>
+<body>
+    <div class="container">
+        <nav class="header-nav">
+            <div class="nav-left">
+                <a href="{{ url_for('index') }}" class="back-button">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back to Home</span>
+                </a>
+                <h1>
+                    <i class="fas {% block header_icon %}fa-boxes{% endblock %} btn-icon"></i> 
+                    {% block header_title %}OTP Pro Inventory{% endblock %}
+                </h1>
+            </div>
+            {% block header_actions %}{% endblock %}
+        </nav>
+
+        {% block content %}{% endblock %}
+
+        <footer class="footer text-center text-muted">
+            <p>System developed by Steven Allen & Bruce Gaines</p>
+            <p>Version 4.2.2</p>
+        </footer>
+    </div>
+
+    {% block scripts %}
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('{{ url_for("static", filename="service-worker.js") }}')
+                    .then(registration => {
+                        console.log('ServiceWorker registration successful');
+                    })
+                    .catch(err => {
+                        console.log('ServiceWorker registration failed: ', err);
+                    });
+            });
+        }
+
+        // Base JavaScript functions can be added here if needed
+    </script>
+    {% endblock %}
+</body>
+</html>

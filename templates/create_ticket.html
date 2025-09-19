@@ -1,0 +1,98 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Create New Ticket</h2>
+    <form id="ticketForm" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="storeSelect">Select Store (NSN)</label>
+            <select class="form-control" id="storeSelect" required>
+                <option value="">-- Select a Store --</option>
+                <!-- Options will be populated dynamically -->
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="description">Description</label>
+            <textarea class="form-control" id="description" rows="3" placeholder="Enter a brief description of the issue" required></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="photoUpload">Upload Photos</label>
+            <input type="file" class="form-control-file" id="photoUpload" accept="image/*" multiple>
+            <small class="form-text text-muted">You can select multiple photos</small>
+        </div>
+        
+        <div id="imagePreview" class="mb-3"></div>
+        
+        <button type="submit" class="btn btn-primary">Submit Ticket</button>
+    </form>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Load stores from server
+    fetch('/api/stores')
+        .then(response => response.json())
+        .then(stores => {
+            const storeSelect = document.getElementById('storeSelect');
+            stores.forEach(store => {
+                const option = document.createElement('option');
+                option.value = store.id;
+                option.textContent = store.name;
+                storeSelect.appendChild(option);
+            });
+        });
+    
+    // Handle image preview
+    document.getElementById('photoUpload').addEventListener('change', function(e) {
+        const preview = document.getElementById('imagePreview');
+        preview.innerHTML = '';
+        
+        for (let i = 0; i < e.target.files.length; i++) {
+            const file = e.target.files[i];
+            if (file.type.match('image.*')) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    img.className = 'img-thumbnail mr-2 mb-2';
+                    img.style.maxHeight = '100px';
+                    preview.appendChild(img);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    });
+    
+    // Handle form submission
+    document.getElementById('ticketForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData();
+        formData.append('store', document.getElementById('storeSelect').value);
+        formData.append('description', document.getElementById('description').value);
+        
+        const files = document.getElementById('photoUpload').files;
+        for (let i = 0; i < files.length; i++) {
+            formData.append('photos', files[i]);
+        }
+        
+        fetch('/api/tickets', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            alert('Ticket created successfully!');
+            document.getElementById('ticketForm').reset();
+            document.getElementById('imagePreview').innerHTML = '';
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error creating ticket. Please try again.');
+        });
+    });
+});
+</script>
+{% endblock %}

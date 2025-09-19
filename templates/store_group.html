@@ -1,0 +1,280 @@
+{% extends "layout.html" %}
+
+{% block title %}Store Groups - OTP Pro Inventory{% endblock %}
+
+{% block header_title %}<i class="fas fa-store btn-icon"></i> Store Groups{% endblock %}
+
+{% block extra_css %}
+<style>
+    .groups-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: var(--space-lg);
+        margin-bottom: var(--space-xl);
+    }
+    
+    .group-card {
+        background: white;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-sm);
+        padding: var(--space-md);
+        transition: var(--transition-normal);
+    }
+    
+    .group-card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-5px);
+    }
+    
+    .group-header {
+        border-bottom: 2px solid var(--primary);
+        padding-bottom: var(--space-sm);
+        margin-bottom: var(--space-md);
+        text-align: center;
+    }
+    
+    .group-title {
+        color: var(--primary);
+        margin: 0;
+        font-size: 1.2rem;
+    }
+    
+    .store-list {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+    
+    .store-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: var(--space-sm);
+        background-color: #f9f9f9;
+        border-radius: var(--radius-sm);
+        transition: var(--transition-fast);
+    }
+    
+    .store-item:hover {
+        background-color: #f0f0f0;
+    }
+    
+    .store-info {
+        flex: 1;
+    }
+    
+    .store-nsn {
+        font-weight: 600;
+        color: var(--primary);
+    }
+    
+    .store-name {
+        font-size: 0.9rem;
+        color: #666;
+    }
+    
+    .store-address {
+        font-size: 0.8rem;
+        color: #888;
+    }
+    
+    .group-actions {
+        margin-top: var(--space-md);
+        display: flex;
+        justify-content: center;
+    }
+    
+    @media (max-width: 768px) {
+        .groups-container {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <div class="card-header">
+            <h3><i class="fas fa-users btn-icon"></i> Store Groups for Travel</h3>
+            <p class="text-muted">NSN groups made for efficient travel planning</p>
+        </div>
+        
+        <div class="card-body">
+            <div class="groups-container">
+                <!-- Group 1 -->
+                <div class="group-card">
+                    <div class="group-header">
+                        <h4 class="group-title">Group 1</h4>
+                    </div>
+                    <div class="store-list">
+                        {% for i in range(5) %}
+                        <div class="store-item">
+                            <div class="store-info">
+                                <div class="store-nsn">NSN-{{ "%05d" | format(groups[0][i].nsn) }}</div>
+                                <div class="store-name">{{ groups[0][i].name }}</div>
+                                <div class="store-address">{{ groups[0][i].address }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="group-actions">
+                        <button class="btn btn-primary" onclick="printGroup(1)">
+                            <i class="fas fa-print btn-icon"></i> Print Group 1
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Group 2 -->
+                <div class="group-card">
+                    <div class="group-header">
+                        <h4 class="group-title">Group 2</h4>
+                    </div>
+                    <div class="store-list">
+                        {% for i in range(5) %}
+                        <div class="store-item">
+                            <div class="store-info">
+                                <div class="store-nsn">NSN-{{ "%05d" | format(groups[1][i].nsn) }}</div>
+                                <div class="store-name">{{ groups[1][i].name }}</div>
+                                <div class="store-address">{{ groups[1][i].address }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="group-actions">
+                        <button class="btn btn-primary" onclick="printGroup(2)">
+                            <i class="fas fa-print btn-icon"></i> Print Group 2
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Group 3 -->
+                <div class="group-card">
+                    <div class="group-header">
+                        <h4 class="group-title">Group 3</h4>
+                    </div>
+                    <div class="store-list">
+                        {% for i in range(5) %}
+                        <div class="store-item">
+                            <div class="store-info">
+                                <div class="store-nsn">NSN-{{ "%05d" | format(groups[2][i].nsn) }}</div>
+                                <div class="store-name">{{ groups[2][i].name }}</div>
+                                <div class="store-address">{{ groups[2][i].address }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="group-actions">
+                        <button class="btn btn-primary" onclick="printGroup(3)">
+                            <i class="fas fa-print btn-icon"></i> Print Group 3
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Group 4 -->
+                <div class="group-card">
+                    <div class="group-header">
+                        <h4 class="group-title">Group 4</h4>
+                    </div>
+                    <div class="store-list">
+                        {% for i in range(5) %}
+                        <div class="store-item">
+                            <div class="store-info">
+                                <div class="store-nsn">NSN-{{ "%05d" | format(groups[3][i].nsn) }}</div>
+                                <div class="store-name">{{ groups[3][i].name }}</div>
+                                <div class="store-address">{{ groups[3][i].address }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="group-actions">
+                        <button class="btn btn-primary" onclick="printGroup(4)">
+                            <i class="fas fa-print btn-icon"></i> Print Group 4
+                        </button>
+                    </div>
+                </div>
+                <!-- Group 5 -->
+                <div class="group-card">
+                    <div class="group-header">
+                        <h4 class="group-title">Group 5</h4>
+                    </div>
+                    <div class="store-list">
+                        {% for i in range(4) %}
+                        <div class="store-item">
+                            <div class="store-info">
+                                <div class="store-nsn">NSN-{{ "%05d" | format(groups[4][i].nsn) }}</div>
+                                <div class="store-name">{{ groups[4][i].name }}</div>
+                                <div class="store-address">{{ groups[4][i].address }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="group-actions">
+                        <button class="btn btn-primary" onclick="printGroup(5)">
+                            <i class="fas fa-print btn-icon"></i> Print Group 5
+                        </button>
+                    </div>
+                </div>
+                <div class="groups-container">
+                <!-- Group 6 -->
+                <div class="group-card">
+                    <div class="group-header">
+                        <h4 class="group-title">Group 6</h4>
+                    </div>
+                    <div class="store-list">
+                        {% for i in range(4) %}
+                        <div class="store-item">
+                            <div class="store-info">
+                                <div class="store-nsn">NSN-{{ "%05d" | format(groups[5][i].nsn) }}</div>
+                                <div class="store-name">{{ groups[5][i].name }}</div>
+                                <div class="store-address">{{ groups[5][i].address }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="group-actions">
+                        <button class="btn btn-primary" onclick="printGroup(6)">
+                            <i class="fas fa-print btn-icon"></i> Print Group 6
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    {{ super() }}
+    <script>
+        function printGroup(groupNumber) {
+            const groupContent = document.querySelectorAll('.group-card')[groupNumber - 1];
+            const printWindow = window.open('', '_blank');
+            
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>Store Group ${groupNumber}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 20px; }
+                        .group-header { text-align: center; margin-bottom: 20px; }
+                        .group-title { color: #4361ee; font-size: 24px; }
+                        .store-list { margin-bottom: 20px; }
+                        .store-item { margin-bottom: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+                        .store-nsn { font-weight: bold; }
+                        .store-name, .store-address { font-size: 14px; }
+                    </style>
+                </head>
+                <body>
+                    ${groupContent.innerHTML}
+                </body>
+                </html>
+            `);
+            
+            printWindow.document.close();
+            
+            setTimeout(() => {
+                printWindow.print();
+            }, 250);
+        }
+    </script>
+{% endblock %}

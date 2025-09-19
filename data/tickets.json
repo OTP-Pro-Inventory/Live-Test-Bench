@@ -1,0 +1,50 @@
+[
+  {
+    "id": "6R8FK",
+    "store": "2743",
+    "store_name": "Nampa",
+    "description": "Test of new ID system 1",
+    "photos": [
+      "20250911_210346_minecraft.png"
+    ],
+    "created_by": "sallen",
+    "created_at": "2025-09-11T21:03:46.566657",
+    "status": "Open"
+  },
+  {
+    "id": "JY1K3",
+    "store": "5582",
+    "store_name": "Caldwell",
+    "description": "Test of new ID system 2",
+    "photos": [
+      "20250911_210354_minecraft.png"
+    ],
+    "created_by": "sallen",
+    "created_at": "2025-09-11T21:03:54.145154",
+    "status": "Open"
+  },
+  {
+    "id": "PLODP",
+    "store": "249",
+    "store_name": "Orchard",
+    "description": "Test of new ID system 3",
+    "photos": [
+      "20250911_210403_minecraft.png"
+    ],
+    "created_by": "sallen",
+    "created_at": "2025-09-11T21:04:03.347522",
+    "status": "Open"
+  },
+  {
+    "id": "W5ETX",
+    "store": "19731",
+    "store_name": "Eagle",
+    "description": "Test of new ID system 7",
+    "photos": [
+      "20250911_211644_minecraft.png"
+    ],
+    "created_by": "bgaines",
+    "created_at": "2025-09-11T21:16:44.500639",
+    "status": "Open"
+  }
+]
